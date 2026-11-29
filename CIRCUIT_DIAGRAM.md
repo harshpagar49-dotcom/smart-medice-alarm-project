@@ -1,51 +1,44 @@
-🔌 CIRCUIT DIAGRAM
+# Circuit Connections
+## Smart Medicine Alarm using ESP32
 
-Smart Medicine Alarm Using ESP32
+> **Important:** The pin assignments below are suggestions for a prototype, not a verified record of your actual wiring. Check the exact ESP32 board, modules and firmware before making connections.
 
-1. Components
+## 1. Suggested GPIO assignments
 
-- ESP32 Development Board
-- Buzzer
-- LED
-- Push Buttons
-- Resistor
-- Connecting Wires
-- Medicine Box
+| Component | Suggested ESP32 connection | Notes |
+|---|---|---|
+| LED | GPIO 2 through a 220–330 Ω series resistor | LED other terminal to GND; check board's onboard LED circuit |
+| Push button 1 | GPIO 18 | Other button terminal to GND; configure as INPUT_PULLUP |
+| Push button 2 | GPIO 19 | Other button terminal to GND; configure as INPUT_PULLUP |
+| Buzzer control | GPIO 25 | Use a transistor/driver if required by buzzer current or voltage |
+| RTC module | Select pins according to its interface | I2C modules commonly use SDA/SCL; confirm board pinout and module |
+| I2C LCD | Same I2C bus if compatible | Confirm address, voltage and wiring; do not assume it is fitted |
 
-2. Suggested GPIO Connections
+## 2. Connection guidance
 
-Component| ESP32 Pin
-LED| GPIO 2
-Push Button 1| GPIO 18
-Push Button 2| GPIO 19
-Buzzer| GPIO 25
+### LED
+Connect the LED in series with a suitable current-limiting resistor between the GPIO output and GND (or use the opposite polarity arrangement supported by the circuit). Observe LED polarity.
 
-3. Connection Details
+### Push buttons
+Connect one terminal of each button to its assigned GPIO and the other terminal to GND. Configure the input using the internal pull-up (INPUT_PULLUP) in firmware. With this arrangement, a pressed button normally reads LOW.
 
-LED: Connect the LED through a 220–330 ohm resistor to GPIO 2. Connect its other terminal to GND.
+### Buzzer
+Check whether the buzzer is active or passive and note its rated voltage/current. A GPIO pin should provide only a control signal. Use a suitable transistor or driver circuit and a separate compatible supply when the buzzer's requirements exceed safe GPIO limits. Connect grounds appropriately.
 
-Push Buttons: Connect one terminal of each button to its assigned GPIO pin and the other terminal to GND. Configure the pins using INPUT_PULLUP.
+### RTC / LCD
+Identify the exact module and interface before wiring. For I2C modules, confirm SDA/SCL pins for your ESP32 board and check that module pull-ups do not expose ESP32 pins to 5 V.
 
-Buzzer: Connect the buzzer using a suitable driver circuit. Check its voltage and current requirements before connecting it.
+### Power
+Use a stable USB supply suitable for the development board. Do not apply 5 V directly to ESP32 GPIO pins; ESP32 GPIO logic is 3.3 V and is not 5 V tolerant.
 
-ESP32: Power the board using a suitable USB power supply.
+## 3. Pre-power checklist
+- [ ] Confirm every component's operating voltage and current.
+- [ ] Check polarity of LED, buzzer and power connections.
+- [ ] Verify GPIO assignments against the firmware.
+- [ ] Check for short circuits and loose jumper wires.
+- [ ] Disconnect power before changing wiring.
 
-4. Working
+## 4. Important note
+This document describes a suggested prototype arrangement. Update the table and add a verified circuit schematic or photograph after checking the real hardware.
 
-1. ESP32 starts when power is supplied.
-2. The programmed reminder system checks the scheduled reminder.
-3. The buzzer produces an audio alert.
-4. The LED provides a visual alert.
-5. Push buttons allow user interaction according to the program.
-
-5. Important Note
-
-These are suggested GPIO connections. Confirm them against the actual hardware and program before wiring.
-
-6. Conclusion
-
-The ESP32 controls the buzzer, LED and push buttons to provide a simple medicine reminder system.
-
-Project: Smart Medicine Alarm
-Subject: Makerspace
-Controller: ESP32
+**Project:** Smart Medicine Alarm | **Controller:** ESP32
