@@ -1,0 +1,1 @@
+# smart-medice-alarm-project
