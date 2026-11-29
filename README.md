@@ -1,88 +1,58 @@
- 💊 SMART MEDICINE ALARM
+# 💊 Smart Medicine Alarm
+### A Smart Solution for Timely Medicine Reminders
 
-Makerspace College Project
+**Makerspace | First-Year Mechanical Engineering | Samjivani University**
 
-An Intelligent Medicine Reminder System
+The Smart Medicine Alarm is an embedded-systems project intended to remind a user when it is time to take scheduled medicine. The proposed system uses an ESP32 controller and audio/visual alerts. The exact functions depend on the hardware assembled and the firmware uploaded to the prototype.
 
----
+## Project objectives
+- Provide reminders at scheduled medicine times.
+- Use an audible alert and, where fitted, a visual indicator.
+- Make the reminder process simple to understand and operate.
+- Explore the use of microcontrollers and basic electronic components in a practical application.
 
-📌 Project Overview
+## How it works
+1. The ESP32 starts when power is supplied.
+2. The system obtains the time from its configured time source (for example, an RTC module).
+3. The controller checks the configured reminder schedule.
+4. At a scheduled time, it activates the buzzer and/or LED.
+5. The user acknowledges the alert if an acknowledgement button has been implemented in the hardware and code.
 
-The Smart Medicine Alarm is a reminder system designed to help people take their medicines at the correct time. It provides an alarm or notification when it is time to take medication.
+## Hardware and software
+The intended platform is an **ESP32 development board**. Other components may include a buzzer, LED with resistor, push buttons, RTC module, LCD, jumper wires and a suitable power supply. See [COMPONENTS.md](COMPONENTS.md) and [CIRCUIT_DIAGRAM.md](CIRCUIT_DIAGRAM.md).
 
-The main aim of this project is to reduce missed medicine doses and encourage better medication habits.
+Software environment: Arduino IDE and the ESP32 board support package (if using the Arduino framework).
 
-🎯 Objectives
+## Documentation
+| File | Description |
+|---|---|
+| [COMPONENTS.md](COMPONENTS.md) | Hardware components and software requirements |
+| [WORKING.md](WORKING.md) | System working principle |
+| [BLOCK_DIAGRAM.md](BLOCK_DIAGRAM.md) | System architecture and block diagram |
+| [CIRCUIT_DIAGRAM.md](CIRCUIT_DIAGRAM.md) | Suggested connections and wiring precautions |
+| [TESTING.md](TESTING.md) | Test cases and result recording |
 
-- To develop a smart medicine reminder system.
-- To remind users about medicine timings.
-- To reduce the chances of forgetting medicines.
-- To make medicine management easier.
-- To create an affordable and user-friendly solution.
+## Project report
+[Smart Medicine Alarm – Project Report (PDF)](Smart_Medicine_Alarm_Project_Report_Harsh_Shanul_Pagar.pdf)
 
-⚙️ Working Principle
+## Project details
+- **Project:** Smart Medicine Alarm
+- **Subject:** Makerspace
+- **Controller platform:** ESP32 (intended)
+- **Project type:** Hardware / Embedded Systems
 
-1. The user sets the medicine reminder time.
-2. The system keeps track of the scheduled time.
-3. When the scheduled time arrives, an alarm is activated.
-4. The user receives an alert to take the medicine.
-5. The reminder can be acknowledged by the user, if supported by the design.
+## Future scope
+- Multiple medicine schedules.
+- LCD or other display for reminder details.
+- Mobile notifications or remote monitoring.
+- Missed-reminder logging.
+- Battery backup and low-battery indication.
 
-🔧 Components Required
+These are possible extensions, not claims that they are currently implemented.
 
-- Microcontroller (Arduino / ESP32 / other)
-- Buzzer
-- LCD Display (if used)
-- RTC Module (if used)
-- LEDs (if used)
-- Connecting wires
-- Breadboard
-- Power supply
-
-Note: The final component list will depend on the actual hardware used.
-
-✨ Key Features
-
-- Medicine time reminders
-- Audio alert using a buzzer
-- Simple and user-friendly design
-- Affordable implementation
-- Helpful for daily medicine management
-
-🏥 Applications
-
-- Homes
-- Elderly care
-- Hospitals
-- Clinics
-- Personal medicine management
-
-🚀 Future Scope
-
-- Mobile application integration
-- SMS notifications
-- IoT-based remote monitoring
-- Multiple medicine scheduling
-- Medicine missed-dose alerts
-
-📷 Project Images
-
-Project prototype and circuit photographs will be added here.
-
-👩‍💻 Project Information
-
-Project Name: Smart Medicine Alarm
-
-Subject: Makerspace
-
-Project Type: Hardware / Embedded Systems
-
-Project Repository: smart-medicine-alarm-project
-
-📝 Conclusion
-
-The Smart Medicine Alarm is designed to make medicine reminders easier and more reliable. It can help users follow their medicine schedules and develop better medication habits.
+## Safety and limitations
+This project is a reminder aid only. It does not identify medicines, dispense doses, or provide medical advice. Users should follow the instructions of their healthcare professional and verify each dose independently. Do not connect components until their voltage/current requirements and the actual board pinout have been checked.
 
 ---
 
-⭐ Developed as a Makerspace College Project.
+*Developed as a college Makerspace project.*
