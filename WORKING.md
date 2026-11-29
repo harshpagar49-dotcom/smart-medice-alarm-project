@@ -1,64 +1,41 @@
-⚙️ WORKING PRINCIPLE
+# Working Principle
+## Smart Medicine Alarm using ESP32
 
-Smart Medicine Alarm Using ESP32
+## 1. Introduction
+The Smart Medicine Alarm is designed to provide an alert at a scheduled medicine time. The ESP32 acts as the controller and operates the connected alert devices according to the reminder logic programmed into it.
 
-1. Introduction
+## 2. System operation
 
-The Smart Medicine Alarm is an ESP32-based system designed to remind users to take medicines at scheduled times. It uses audio and visual alerts to make medicine reminders easier and more convenient.
+1. **Power on:** The ESP32 receives power from a suitable USB supply and starts the firmware.
+2. **Time acquisition:** The firmware reads the current time from the configured source. If an RTC module is used, it must be connected and set correctly. A different time source requires its own setup.
+3. **Reminder schedule:** The firmware stores or reads the reminder time(s). The way the user sets these times depends on the implemented interface.
+4. **Time comparison:** The ESP32 compares the current time with the configured reminder schedule.
+5. **Alert:** When a reminder is due, the ESP32 activates the buzzer and, if fitted, the LED.
+6. **Display:** If an LCD is installed and supported by the firmware, it can show the current time or reminder message.
+7. **Acknowledgement:** If a push button is installed and programmed, the user can acknowledge or silence the alert.
+8. **Repeat / next reminder:** The firmware returns to monitoring the schedule and waits for the next reminder according to its programmed logic.
 
-2. Working of the System
+## 3. Main functional blocks
+- ESP32: central control and decision-making.
+- Time source: supplies current time (RTC or another configured method).
+- Reminder logic: checks whether a scheduled reminder is due.
+- Buzzer and LED: provide audio and visual alerts.
+- Buttons and LCD: optional user-input and display interfaces.
+- Wi-Fi: optional; requires network configuration and additional firmware for remote features.
 
-Step 1: Power Supply
+## 4. Advantages
+- Can help users remember scheduled medicine times.
+- Provides an audible alert and can provide a visual alert.
+- Uses commonly available embedded-system components.
+- Can be extended with a display, multiple schedules or network features.
 
-The ESP32 board receives power and starts the system.
+## 5. Limitations
+- Reminder accuracy depends on a correctly configured and reliable time source.
+- The system cannot confirm that a medicine was actually taken.
+- Power failure, incorrect settings or hardware faults may prevent an alert.
+- Mobile notifications and Wi-Fi features work only if separately implemented and tested.
 
-Step 2: Time Management
+## 6. Conclusion
+The ESP32 checks a configured medicine schedule and activates the connected alert devices when a reminder is due. The exact behaviour depends on the final hardware and firmware.
 
-The RTC module maintains the current time and helps the system identify scheduled medicine timings.
-
-Step 3: Medicine Reminder
-
-The user sets or follows the scheduled medicine reminder time.
-
-Step 4: Alarm Activation
-
-When the scheduled time matches the current time, the ESP32 activates the buzzer and LED to alert the user.
-
-Step 5: Display Information
-
-The LCD displays relevant time and medicine reminder information.
-
-Step 6: User Interaction
-
-Push buttons allow the user to interact with the reminder system, such as acknowledging an alarm, depending on the programmed functions.
-
-Step 7: Wi-Fi Connectivity
-
-The ESP32 can use Wi-Fi to communicate with a mobile application if this feature is implemented in the project.
-
-3. Main Functions
-
-- Tracks medicine reminder timings.
-- Activates an audio alarm.
-- Provides visual indication through LEDs.
-- Displays reminder information on an LCD.
-- Supports user interaction through buttons.
-- Can support mobile connectivity through Wi-Fi.
-
-4. Advantages
-
-- Helps users remember medicine timings.
-- Easy to use.
-- Affordable electronic solution.
-- Provides audio and visual reminders.
-- Can be expanded with IoT features.
-
-5. Conclusion
-
-The Smart Medicine Alarm using ESP32 is designed to support better medicine management through scheduled reminders. It combines electronic components and microcontroller programming to provide a convenient reminder solution.
-
----
-
-Project: Smart Medicine Alarm
-Subject: Makerspace
-Controller: ESP32
+**Project:** Smart Medicine Alarm | **Subject:** Makerspace | **Controller:** ESP32 (intended)
