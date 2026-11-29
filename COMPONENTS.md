@@ -1,48 +1,45 @@
 # Hardware Components
 ## Smart Medicine Alarm using ESP32
 
-This document lists the components intended for the project. Confirm the final list against the parts actually used in your prototype. Items marked **optional** are only needed if that feature is included.
+This list reflects the completed practical hardware: one ESP32 development board, one buzzer and two push buttons.
 
-## 1. Main controller
+## 1. Hardware bill of materials
 
-| Component | Purpose | Status |
+| Component | Quantity | Purpose / connection |
+|---|---:|---|
+| ESP32 development board | 1 | Main controller; runs reminder logic and Wi-Fi/NTP |
+| Active buzzer or compatible driver | 1 | Audible alert; controlled from GPIO 25 |
+| Push button – Snooze | 1 | GPIO 18 to GND; pauses an active alarm for 10 minutes |
+| Push button – Stop | 1 | GPIO 19 to GND; stops alarm or cancels pending snooze |
+| Jumper wires | As required | Component connections |
+| USB cable and suitable USB power supply | 1 each | Powers and programs the ESP32 |
+
+**Buzzer note:** Firmware output is intended for an active buzzer or suitable driver that activates on a HIGH control signal. Confirm the buzzer's voltage and current rating. If it draws more current than a GPIO can safely supply, use a transistor/driver stage and suitable supply.
+
+## 2. Software requirements
+
+- Arduino IDE.
+- ESP32 board support package for Arduino.
+- Built-in ESP32 Wi-Fi and time libraries: `WiFi.h` and `time.h`.
+
+No external RTC, LCD or LED is used in this build.
+
+## 3. Pin assignment
+
+| ESP32 pin | Connected component | Firmware mode |
 |---|---|---|
-| ESP32 development board | Reads inputs, checks reminder logic and controls outputs | Main controller |
+| GPIO 25 | Buzzer / driver control | OUTPUT |
+| GPIO 18 | Snooze button to GND | INPUT_PULLUP |
+| GPIO 19 | Stop button to GND | INPUT_PULLUP |
+| GND | Other terminal of both buttons | Common ground |
 
-## 2. Electronic components
+## 4. Electrical precautions
 
-| Component | Purpose | Status / notes |
-|---|---|---|
-| Active or passive buzzer | Audible reminder | Required for sound alert |
-| LED | Visual reminder indicator | Optional; use a current-limiting resistor |
-| 220–330 Ω resistor | Limits LED current | Use with a standard indicator LED; verify circuit |
-| Push buttons | User input, such as alarm acknowledgement | Optional; depends on firmware |
-| RTC module (for example, DS3231) | Keeps time when configured with the controller | Optional; confirm exact module |
-| LCD (for example, I2C 16×2) | Displays time or reminder text | Optional; confirm interface and voltage |
-| Jumper wires / breadboard | Prototype connections | As required |
-| USB power supply / cable | Powers the ESP32 prototype | Must meet board requirements |
-| Transistor and suitable resistors | Drives a buzzer that exceeds GPIO drive capability | As required by buzzer specifications |
+1. ESP32 GPIO operates at 3.3 V and is not 5 V tolerant.
+2. Do not connect a high-current buzzer directly to a GPIO. Use a suitable transistor or driver if required by its rating.
+3. Check buzzer polarity and operating voltage before powering the circuit.
+4. Connect each normally-open push button between its assigned GPIO and GND; the firmware enables the internal pull-up.
+5. Disconnect power before changing wires.
+6. Use a stable USB supply compatible with the ESP32 development board.
 
-## 3. Software requirements
-- Arduino IDE (if using Arduino framework).
-- ESP32 board support package.
-- Libraries required by the selected RTC or display module, if used.
-
-## 4. Feature-to-component relationship
-- **Reminder control:** ESP32 and the configured time source.
-- **Audio alert:** buzzer and suitable driver circuit, if required.
-- **Visual alert:** LED and series resistor.
-- **User acknowledgement:** push button(s) and matching firmware.
-- **Display:** LCD and its interface wiring, if fitted.
-- **Wi-Fi:** built-in ESP32 capability; network and app features require additional firmware and setup.
-
-## 5. Important checks
-1. Identify the exact ESP32 board and component models before wiring.
-2. ESP32 GPIO pins use 3.3 V logic and are not 5 V tolerant.
-3. Do not power a high-current buzzer directly from a GPIO pin; use a suitable transistor/driver when required.
-4. Check the RTC/LCD module supply voltage and logic-level compatibility.
-5. The final bill of materials should list only parts actually used in the submitted prototype.
-
-**Project:** Smart Medicine Alarm  
-**Subject:** Makerspace  
-**Controller platform:** ESP32
+**Project hardware:** ESP32 + buzzer + two push buttons.
