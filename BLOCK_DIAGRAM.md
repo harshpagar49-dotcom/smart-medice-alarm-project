@@ -1,48 +1,41 @@
-📊 SYSTEM BLOCK DIAGRAM
+# System Block Diagram
+## Smart Medicine Alarm using ESP32
 
-Smart Medicine Alarm Using ESP32
+## 1. System architecture
+The ESP32 is the central controller. It receives time information and (if provided) user inputs, checks the reminder schedule, and controls the alert outputs.
 
-1. System Architecture
+## 2. Block diagram
 
-The ESP32 acts as the central controller of the Smart Medicine Alarm system. It receives time information and user inputs, processes the reminder schedule, and controls the alert and display components.
-
-2. Block Diagram
-
+```mermaid
 flowchart TD
-    A[Power Supply] --> B[ESP32 Controller]
-    C[RTC Module] --> B
-    D[Push Buttons] --> B
-    B --> E[LCD Display]
-    B --> F[Buzzer]
-    B --> G[LED Indicator]
-    B -.-> H[Wi-Fi / Mobile App]
+    P[Power Supply] --> MCU[ESP32 Controller]
+    RTC[RTC / Configured Time Source] --> MCU
+    BTN[Push Buttons - optional] --> MCU
+    MCU --> BUZ[Buzzer]
+    MCU --> LED[LED Indicator - optional]
+    MCU --> LCD[LCD Display - optional]
+    MCU -. Optional network feature .-> WIFI[Wi-Fi / Mobile Service]
+```
 
-3. Description of Blocks
+## 3. Block descriptions
 
-Block| Function
-Power Supply| Provides power to the system
-ESP32| Main processing and control unit
-RTC Module| Provides current time
-Push Buttons| User input
-LCD Display| Displays reminder information
-Buzzer| Produces audio alerts
-LED| Provides visual alerts
-Wi-Fi| Supports optional mobile connectivity
+| Block | Function |
+|---|---|
+| Power supply | Provides suitable power to the ESP32 and compatible modules |
+| ESP32 | Processes the schedule and controls the connected components |
+| RTC / time source | Provides the current time when configured |
+| Push buttons | Optional user inputs, such as acknowledgement |
+| Buzzer | Produces an audible reminder |
+| LED | Optional visual alert |
+| LCD | Optional display for time or reminder text |
+| Wi-Fi | Optional connectivity; requires additional firmware and setup |
 
-4. System Operation
+## 4. Sequence of operation
+1. Power is supplied and the ESP32 starts.
+2. The controller reads the configured time source.
+3. The ESP32 checks the reminder schedule.
+4. When a reminder is due, the alert output(s) are activated.
+5. The user may acknowledge the alert if the button feature is implemented.
+6. The system continues monitoring for the next scheduled reminder.
 
-1. The power supply turns on the system.
-2. The RTC provides time information.
-3. The ESP32 checks the medicine reminder schedule.
-4. The LCD displays relevant information.
-5. The buzzer and LED activate at the scheduled reminder time.
-6. Push buttons allow user interaction.
-7. Wi-Fi can support mobile connectivity when configured.
-
-5. Conclusion
-
-The block diagram represents the main functional units of the ESP32-based Smart Medicine Alarm.
-
-Project: Smart Medicine Alarm
-Subject: Makerspace
-Controller: ESP32
+**Note:** Optional blocks should be removed from the final diagram if those components or features are not present in the actual prototype.
