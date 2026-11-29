@@ -1,75 +1,69 @@
 # 💊 Smart Medicine Alarm
-### A Smart Solution for Timely Medicine Reminders
+### An ESP32-Based Medicine Reminder Prototype
 
-**Makerspace | First-Year Mechanical Engineering | Samjivani University**
+**Makerspace | Samjivani University**
 
-The Smart Medicine Alarm is an ESP32-based embedded-systems project intended to remind a user when it is time to take scheduled medicine. This prototype uses internet time (NTP), a buzzer and two push buttons.
+The Smart Medicine Alarm is an embedded-systems prototype that gives an audible reminder at configured medicine times. The completed practical hardware consists of an ESP32 development board, one buzzer and two push buttons.
 
-## Project objectives
-- Provide reminders at scheduled medicine times.
-- Use an audible alert.
-- Allow the user to snooze or acknowledge an active reminder.
-- Explore microcontrollers, Wi-Fi and basic electronic components.
+## 1. Hardware used
 
-## Prototype hardware
-| Component | Connection / purpose |
-|---|---|
-| ESP32 development board | Main controller |
-| Active buzzer (or suitable driver circuit) | GPIO 25 – audible alert |
-| Snooze push button | GPIO 18 to GND |
-| Stop/acknowledge push button | GPIO 19 to GND |
-| Wi-Fi connection | NTP internet time synchronization |
+| Component | ESP32 connection | Function |
+|---|---|---|
+| ESP32 development board | Main controller | Runs reminder logic |
+| Active buzzer or compatible driver | GPIO 25 | Audible reminder |
+| Snooze push button | GPIO 18 to GND | Pauses an active alarm for 10 minutes |
+| Stop/acknowledge push button | GPIO 19 to GND | Stops an active alarm or cancels a pending snooze |
+| Wi-Fi network | Built-in ESP32 Wi-Fi | Provides internet time through NTP |
 
-The two buttons use the ESP32 internal pull-up configuration. This prototype does not use an RTC module, LCD or LED.
+Both buttons use `INPUT_PULLUP`; a pressed button reads LOW. This build does not include an LCD, LED or external RTC module.
 
-## Firmware
-[**Smart_Medicine_Alarm.ino**](Smart_Medicine_Alarm.ino) – Arduino firmware for ESP32.
+## 2. Firmware
 
-The firmware:
-1. Connects to Wi-Fi.
-2. Synchronizes the clock using NTP and Indian Standard Time (IST, UTC+5:30).
-3. Checks three daily reminder times configured in the source code.
-4. Activates the buzzer when a reminder is due.
-5. Uses GPIO 18 to snooze for 10 minutes and GPIO 19 to acknowledge and stop the active alarm.
+Open [Smart_Medicine_Alarm.ino](Smart_Medicine_Alarm.ino) in Arduino IDE with ESP32 board support installed.
 
 ### Configure before uploading
-- Open `Smart_Medicine_Alarm.ino` in Arduino IDE.
-- Replace `YOUR_WIFI_NAME` and `YOUR_WIFI_PASSWORD` with your network credentials **locally**.
-- Edit the `reminders[]` array to set your required times (24-hour format).
-- Select your ESP32 board and port, then compile and upload.
+1. Replace `YOUR_WIFI_NAME` and `YOUR_WIFI_PASSWORD` with your Wi-Fi credentials on your local copy.
+2. Edit the `reminders[]` array to set the required times in 24-hour format.
+3. Select the correct ESP32 board and port.
+4. Compile and upload the sketch.
+5. Open Serial Monitor at **115200 baud** to view connection, time and reminder messages.
 
-**Security:** Never commit your real Wi-Fi password to a public GitHub repository. Keep the placeholder values in the public source file.
+**Security:** Never commit real Wi-Fi credentials to this public repository. Keep the placeholders in the GitHub copy.
 
-## How it works
-1. The ESP32 starts and attempts to connect to Wi-Fi.
-2. It obtains the current time from an NTP server.
-3. The controller compares the current time with the configured daily schedule.
-4. At a scheduled time, the buzzer sounds.
-5. The snooze button delays the active alarm for ten minutes; the stop button acknowledges and silences it.
+## 3. Reminder behaviour
 
-## Documentation
-| File | Description |
-|---|---|
-| [COMPONENTS.md](COMPONENTS.md) | Hardware components and software requirements |
-| [WORKING.md](WORKING.md) | System working principle |
-| [BLOCK_DIAGRAM.md](BLOCK_DIAGRAM.md) | System architecture and block diagram |
-| [CIRCUIT_DIAGRAM.md](CIRCUIT_DIAGRAM.md) | Suggested connections and wiring precautions |
-| [TESTING.md](TESTING.md) | Test cases and result recording |
+- The ESP32 connects to Wi-Fi and requests time from NTP servers.
+- The clock uses Indian Standard Time (IST, UTC+5:30).
+- Three example reminders are configured in the source: 08:00, 13:00 and 20:00.
+- At a scheduled time, the buzzer pulses on and off.
+- Press GPIO 18 to silence the alarm for 10 minutes.
+- Press GPIO 19 to stop the active alarm or cancel a pending snooze.
+- Each configured reminder triggers at most once per calendar day.
+
+## 4. Documentation
+
+- [COMPONENTS.md](COMPONENTS.md) – hardware and software requirements
+- [WORKING.md](WORKING.md) – working principle and alarm states
+- [BLOCK_DIAGRAM.md](BLOCK_DIAGRAM.md) – system architecture
+- [CIRCUIT_DIAGRAM.md](CIRCUIT_DIAGRAM.md) – wiring and precautions
+- [TESTING.md](TESTING.md) – practical test cases and results
+
+## 5. Practical testing
+
+The project owner has confirmed successful practical testing of power-on, Wi-Fi/NTP time synchronization, reminder activation, buzzer operation, snooze and stop controls. See [TESTING.md](TESTING.md) for the recorded results.
+
+## 6. Limitations and safety
+
+- Correct time after startup depends on successful Wi-Fi and NTP synchronization. There is no RTC backup.
+- A reminder missed while the device is off or has no valid time is not replayed later.
+- Reminder times are edited in firmware; there is no screen or on-device schedule editor.
+- The firmware expects an active buzzer or a driver module that activates on a HIGH signal. A passive buzzer may require tone/PWM firmware.
+- Check the buzzer's rated voltage and current. Use a suitable driver if required; do not overload an ESP32 GPIO.
+- ESP32 GPIO uses 3.3 V logic and is not 5 V tolerant.
+- This is a reminder aid. It does not identify, dispense or verify doses. Follow medicine instructions from a qualified healthcare professional.
 
 ## Project report
+
 [Smart Medicine Alarm – Project Report (PDF)](Smart_Medicine_Alarm_Project_Report_Harsh_Shanul_Pagar.pdf)
 
-## Limitations and safety
-- Correct clock time requires Wi-Fi and successful NTP synchronization after startup.
-- If the device is offline at a scheduled reminder time, this version does not replay that missed reminder.
-- Reminder times are configured in the source code; there is no display or on-device time-setting interface.
-- The buzzer code assumes an active buzzer or compatible driver controlled by a HIGH signal. Check the buzzer's voltage and current ratings. Use a transistor driver if required; do not overload an ESP32 GPIO.
-- This is a reminder aid only. It does not identify, dispense or verify medicine doses. Users must independently confirm their medicines and follow professional medical instructions.
-
-## Future scope
-- RTC backup for operation without Wi-Fi.
-- LCD or other display.
-- Multiple configurable schedules and missed-reminder logging.
-- Mobile notifications and remote monitoring.
-
-*Developed as a college Makerspace project.*
+**Project hardware:** ESP32 + buzzer + two push buttons.
