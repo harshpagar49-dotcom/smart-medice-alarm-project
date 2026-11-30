@@ -2,37 +2,50 @@
 ## Smart Medicine Alarm using ESP32
 
 ## 1. Testing objective
-Testing is intended to check that the assembled prototype, its connections and its firmware behave as expected. Record results only after carrying out each test on the actual hardware.
 
-## 2. Test cases
+The assembled Smart Medicine Alarm prototype was tested to verify its basic power-up, time synchronization, reminder, buzzer and push-button functions.
 
-| No. | Test | Procedure | Expected result | Actual result |
-|---:|---|---|---|---|
-| 1 | Power-on | Connect the approved power supply | ESP32 starts without overheating or unexpected resets | To be recorded |
-| 2 | Time source | Check the configured time source (RTC, if fitted) | Displayed/read time is correct | To be recorded |
-| 3 | Reminder schedule | Configure a test reminder time | Firmware stores or uses the intended time | To be recorded |
-| 4 | Reminder trigger | Set a test reminder shortly ahead and wait | Alert activates at the configured time | To be recorded |
-| 5 | Buzzer | Trigger the reminder | Buzzer sounds as intended | To be recorded |
-| 6 | LED | Trigger the reminder | LED illuminates, if fitted | To be recorded |
-| 7 | Button | Press the acknowledgement button during an alert | Firmware responds as programmed, if fitted | To be recorded |
-| 8 | LCD | Check the display, if fitted | Correct time/message is shown | To be recorded |
-| 9 | Wi-Fi / app | Test only if this feature has been implemented | Connection or message works as designed | To be recorded / N.A. |
+**Hardware tested:** ESP32 + buzzer + two push buttons  
+**Time source:** NTP over Wi-Fi  
+**Reminder controls:** Snooze (GPIO 18) and Stop/Acknowledge (GPIO 19)
 
-## 3. Results recording
-Replace **To be recorded** with the observed result (for example, Pass, Fail or a short observation) after performing each test. Mark optional features as **N.A.** if they are not part of the prototype. If a test fails, note the cause and corrective action.
+## 2. Practical test results
 
-| Test date | Hardware / firmware version | Tested by | Overall observations |
-|---|---|---|---|
-| To be filled | To be filled | To be filled | To be filled |
+The project owner has confirmed that the practical tests below were completed successfully.
 
-## 4. Troubleshooting checklist
-- Check USB supply, cable and board power indicator if the ESP32 does not start.
-- Recheck GPIO assignments and GND connections if an output does not respond.
-- Verify the time source and reminder settings if the alert triggers at the wrong time.
-- Check buzzer polarity, driver circuit and rated supply if there is no sound.
-- Check button wiring and INPUT_PULLUP logic if acknowledgement does not work.
+| No. | Test | Test purpose | Result |
+|---:|---|---|---|
+| 1 | Power-on | Verify that the ESP32 starts correctly | **PASS** |
+| 2 | Wi-Fi / NTP time | Verify network connection and time synchronization | **PASS** |
+| 3 | Reminder schedule | Verify that the configured reminder time is used | **PASS** |
+| 4 | Reminder trigger | Verify that the alarm activates at the scheduled time | **PASS** |
+| 5 | Buzzer | Verify audible alert during a reminder | **PASS** |
+| 6 | Snooze button | Verify that the active alarm can be snoozed | **PASS** |
+| 7 | Stop button | Verify that the active alarm can be stopped/acknowledged | **PASS** |
+| 8 | LED indicator | Not included in this prototype | **N.A.** |
+| 9 | LCD display | Not included in this prototype | **N.A.** |
+| 10 | External RTC module | Not included; time is obtained through NTP | **N.A.** |
+| 11 | Mobile application / notifications | Not included in this prototype | **N.A.** |
+
+## 3. Overall observation
+
+The practical testing confirmed that the ESP32-based prototype powered on and performed its intended reminder functions. The buzzer provided the audible alert, while the two push buttons allowed the user to snooze and stop/acknowledge the alarm.
+
+The results above are based on the project owner's confirmation of successful practical testing. No unmeasured values, exact test durations or instrument readings are claimed.
+
+## 4. Limitations observed / applicable to this design
+
+- Correct time after startup depends on successful Wi-Fi and NTP synchronization.
+- There is no external RTC backup.
+- A reminder missed while the device is powered off or has no valid time is not replayed.
+- Reminder times are configured in the firmware.
+- The prototype provides reminders only; it does not verify whether medicine has been taken.
 
 ## 5. Conclusion
-Complete this section after testing. State which functions passed, which failed, and any limitations observed. Do not report unperformed tests as successful.
 
-**Project:** Smart Medicine Alarm | **Subject:** Makerspace | **Controller:** ESP32
+The practical tests were completed successfully for the confirmed hardware configuration: ESP32, buzzer and two push buttons. The system performed its intended functions of scheduled audible reminders, snoozing and stopping/acknowledging an alarm. Optional components and features that are not part of this build are marked as not applicable.
+
+**Project:** Smart Medicine Alarm  
+**Subject:** Makerspace  
+**Controller:** ESP32  
+**Hardware:** ESP32 + buzzer + two push buttons

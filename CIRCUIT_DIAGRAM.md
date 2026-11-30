@@ -1,44 +1,60 @@
 # Circuit Connections
 ## Smart Medicine Alarm using ESP32
 
-> **Important:** The pin assignments below are suggestions for a prototype, not a verified record of your actual wiring. Check the exact ESP32 board, modules and firmware before making connections.
+This connection guide reflects the confirmed practical hardware: ESP32 development board, one buzzer and two push buttons.
 
-## 1. Suggested GPIO assignments
+## 1. Pin connection table
 
-| Component | Suggested ESP32 connection | Notes |
+| Component | ESP32 connection | Firmware configuration |
 |---|---|---|
-| LED | GPIO 2 through a 220–330 Ω series resistor | LED other terminal to GND; check board's onboard LED circuit |
-| Push button 1 | GPIO 18 | Other button terminal to GND; configure as INPUT_PULLUP |
-| Push button 2 | GPIO 19 | Other button terminal to GND; configure as INPUT_PULLUP |
-| Buzzer control | GPIO 25 | Use a transistor/driver if required by buzzer current or voltage |
-| RTC module | Select pins according to its interface | I2C modules commonly use SDA/SCL; confirm board pinout and module |
-| I2C LCD | Same I2C bus if compatible | Confirm address, voltage and wiring; do not assume it is fitted |
+| Buzzer / driver control input | GPIO 25 | OUTPUT |
+| Snooze push button | One terminal to GPIO 18; other terminal to GND | INPUT_PULLUP |
+| Stop push button | One terminal to GPIO 19; other terminal to GND | INPUT_PULLUP |
+| Common ground | ESP32 GND | GND reference |
 
-## 2. Connection guidance
+## 2. Simple wiring diagram
 
-### LED
-Connect the LED in series with a suitable current-limiting resistor between the GPIO output and GND (or use the opposite polarity arrangement supported by the circuit). Observe LED polarity.
+```text
+                 ESP32
+            +----------------+
+            |                |
+ GPIO 25 ---+----> BUZZER    |
+            |                |
+ GPIO 18 ---+----[ BUTTON ]--+---- GND
+            |   SNOOZE       |
+ GPIO 19 ---+----[ BUTTON ]--+---- GND
+            |   STOP         |
+ GND -------+----------------+
+            +----------------+
+```
 
-### Push buttons
-Connect one terminal of each button to its assigned GPIO and the other terminal to GND. Configure the input using the internal pull-up (INPUT_PULLUP) in firmware. With this arrangement, a pressed button normally reads LOW.
+The buzzer's power and ground wiring depends on its exact voltage and current rating. GPIO 25 should be treated as a control signal, not as a general-purpose power supply for a high-current buzzer.
 
-### Buzzer
-Check whether the buzzer is active or passive and note its rated voltage/current. A GPIO pin should provide only a control signal. Use a suitable transistor or driver circuit and a separate compatible supply when the buzzer's requirements exceed safe GPIO limits. Connect grounds appropriately.
+## 3. Button operation
 
-### RTC / LCD
-Identify the exact module and interface before wiring. For I2C modules, confirm SDA/SCL pins for your ESP32 board and check that module pull-ups do not expose ESP32 pins to 5 V.
+The firmware configures GPIO 18 and GPIO 19 with `INPUT_PULLUP`. Connect one terminal of each normally-open push button to its GPIO and the other terminal to GND.
 
-### Power
-Use a stable USB supply suitable for the development board. Do not apply 5 V directly to ESP32 GPIO pins; ESP32 GPIO logic is 3.3 V and is not 5 V tolerant.
+- Button released: input reads HIGH.
+- Button pressed: input reads LOW.
+- GPIO 18: snoozes the active alarm for 10 minutes.
+- GPIO 19: stops the active alarm or cancels a pending snooze.
 
-## 3. Pre-power checklist
-- [ ] Confirm every component's operating voltage and current.
-- [ ] Check polarity of LED, buzzer and power connections.
-- [ ] Verify GPIO assignments against the firmware.
-- [ ] Check for short circuits and loose jumper wires.
-- [ ] Disconnect power before changing wiring.
+## 4. Buzzer safety
 
-## 4. Important note
-This document describes a suggested prototype arrangement. Update the table and add a verified circuit schematic or photograph after checking the real hardware.
+1. Confirm whether the buzzer is active or passive and check its rated voltage/current.
+2. The firmware expects an active buzzer or driver input that activates on HIGH.
+3. If buzzer current exceeds the safe GPIO output capability, use a suitable transistor/driver stage and compatible power supply.
+4. Connect the driver and ESP32 grounds as required by the driver circuit.
+5. Do not connect a 5 V signal to an ESP32 GPIO. ESP32 GPIO logic is 3.3 V and is not 5 V tolerant.
 
-**Project:** Smart Medicine Alarm | **Controller:** ESP32
+## 5. Before powering the circuit
+
+- [ ] Check GPIO 25, GPIO 18 and GPIO 19 against the firmware.
+- [ ] Confirm both buttons connect to GND, not to 5 V.
+- [ ] Verify buzzer polarity, voltage and current.
+- [ ] Inspect for short circuits and loose jumper wires.
+- [ ] Disconnect power before changing connections.
+
+**Note:** This is a connection guide based on the firmware pin assignments, not a verified electrical schematic. Confirm the exact buzzer model and driver arrangement before applying power.
+
+**Completed practical hardware:** ESP32 + buzzer + two push buttons.
